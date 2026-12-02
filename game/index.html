@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORDLINK — Chain the Words</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+<main id="app" aria-label="WORDLINK: a word-chain game">
+  <header class="topbar">
+    <div class="brand"><span class="logo">W<span class="link-arrow">→</span>L</span> WORDLINK</div>
+    <div class="top-stats">
+      <div class="stat"><span class="label">SCORE</span><span id="score" class="value">0</span></div>
+      <div class="stat"><span class="label">TIME</span><span id="time" class="value">90</span></div>
+      <div class="stat"><span class="label">LEVEL</span><span id="level" class="value">1</span></div>
+      <div class="stat"><span class="label">BEST</span><span id="best" class="value">0</span></div>
+    </div>
+  </header>
+
+  <section id="chainBar" class="chain-bar" aria-label="Word chain so far"></section>
+
+  <section id="titleScreen" class="panel">
+    <h1>WORDLINK</h1>
+    <p class="tagline">Chain the words. Every word must start with the last letter of the one before it.</p>
+    <div class="howto">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>Build a word</b> from the 7 letter tiles — click them or type on your keyboard. Words need at least 3 letters.</li>
+        <li><b>Chain it:</b> your next word must <b>start with the last letter</b> of the word you just played. CAT → TIGER → RAIN → NEST…</li>
+        <li><b>Score:</b> longer words score more, and every link in the chain raises your multiplier (up to ×5).</li>
+        <li><b>Beat the clock:</b> 90 seconds. Every 4 words you level up and win +10 seconds.</li>
+        <li><b>Stuck?</b> HINT shows a word you can play (3 per round, −15 points). SHUFFLE rearranges the rack for free.</li>
+      </ol>
+      <p class="controls"><b>Controls:</b> type letters · <b>Enter</b> submit · <b>Backspace</b> undo a letter · <b>Shift+H</b> hint · <b>Shift+S</b> shuffle · <b>Esc</b> pause · mouse: click tiles &amp; buttons.</p>
+      <p class="twist">THE TWIST: you are not guessing one hidden word — you are building a living chain, one shared letter at a time. A long chain beats a long word.</p>
+    </div>
+    <button id="startBtn" class="big-btn">▶ START CHAIN</button>
+    <p class="best-line">Best score: <span id="titleBest">0</span></p>
+  </section>
+
+  <section id="playScreen" class="panel hidden">
+    <div class="require-line">Next word must start with <span id="requiredLetter" class="req-letter">ANY</span></div>
+    <div id="currentWord" class="current-word" aria-live="polite"></div>
+    <div id="rack" class="rack" aria-label="Letter rack"></div>
+    <div id="message" class="message" role="status"></div>
+    <div class="actions">
+      <button id="submitBtn" class="btn primary">SUBMIT ⏎</button>
+      <button id="shuffleBtn" class="btn">SHUFFLE (Shift+S)</button>
+      <button id="hintBtn" class="btn">HINT (Shift+H) · <span id="hintsLeft">3</span> left</button>
+      <button id="pauseBtn" class="btn">PAUSE (Esc)</button>
+    </div>
+    <div class="mult-line">Chain ×<span id="multiplier">1</span> &nbsp;·&nbsp; Words: <span id="wordCount">0</span> &nbsp;·&nbsp; Longest: <span id="longestWord">—</span></div>
+    <ol id="history" class="history" aria-label="Words played"></ol>
+  </section>
+
+  <section id="pauseScreen" class="panel hidden">
+    <h2>PAUSED</h2>
+    <p>Take a breath — the clock is stopped.</p>
+    <button id="resumeBtn" class="big-btn">RESUME</button>
+  </section>
+
+  <section id="overScreen" class="panel hidden">
+    <h2>TIME'S UP!</h2>
+    <p class="final-score">Score: <span id="finalScore">0</span></p>
+    <p id="newBest" class="new-best hidden">★ NEW BEST SCORE! ★</p>
+    <ul class="results">
+      <li>Words chained: <b id="finalWords">0</b></li>
+      <li>Longest chain: <b id="finalChain">0</b></li>
+      <li>Longest word: <b id="finalLongest">—</b></li>
+      <li>Best score: <b id="finalBest">0</b></li>
+    </ul>
+    <button id="againBtn" class="big-btn">↻ PLAY AGAIN</button>
+  </section>
+
+  <footer class="foot">WORDLINK — an original word-chain game. No network, no install, keyboard + mouse.</footer>
+</main>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
